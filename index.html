@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Our Christmas Eve</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap');
+body{margin:0;background:radial-gradient(ellipse at 50% 48%,#421935,#140a1c 45%,#04030a 90%);color:#ffebcf;text-align:center;font-family:Georgia,serif;height:100dvh;overflow:hidden}
+canvas,header,section,footer{position:fixed;left:0;width:100%}
+canvas{inset:0;touch-action:none}
+header,section{pointer-events:none;text-shadow:0 0 20px #ff956a88}
+header{top:5%;font:clamp(10px,1.5vh,15px) Georgia;letter-spacing:.32em}
+h1{margin:1.5vh 0 0;font:normal min(10vw,7vh) 'Great Vibes','Snell Roundhand',cursive}
+section{top:73%;font:italic min(4.6vw,2.65vh)/1.55 Georgia,serif}
+p{margin:0;animation:appear 1s both}
+@keyframes appear{from{opacity:0;transform:translateY(7px)}}
+footer{bottom:2%;display:flex;justify-content:center;align-items:center;gap:20px}
+button,a{background:none;border:0;color:#d8afaa;font:11px Georgia;letter-spacing:.09em;text-decoration:none;cursor:pointer;padding:10px}
+@media(max-height:500px){footer{bottom:0}section{top:71%}}
+</style>
+<canvas aria-label="A spinning Christmas tree of golden lights. Tap to launch fireworks."></canvas>
+<header>CHRISTMAS EVE · 2026<h1>Dear Cathy,</h1></header>
+<section aria-live="polite"></section>
+<footer><button onclick="restart()">↻ Replay</button><a href="https://github.com/zwxll/galaxy-christmas-tree" target="_blank" rel="noreferrer">Inspired by zwxll · Vvxxx1223</a></footer>
+<script>
+const canvas=document.querySelector('canvas'), ctx=canvas.getContext('2d')
+const random=Math.random, tau=2*Math.PI
+let width,height,size,started,stage,bursts=[]
+function resize(){
+  width=innerWidth
+  height=innerHeight
+  size=Math.min(width*1.1,height*.45)
+  const scale=Math.min(devicePixelRatio,2)
+  canvas.width=width*scale
+  canvas.height=height*scale
+  ctx.scale(scale,scale)
+  ctx.globalCompositeOperation='lighter'
+}
+resize()
+addEventListener('resize',resize)
+const lights=['#ff829e','#ffda87','#ffeade','#be93ff'].map(color=>{
+  const sprite=document.createElement('canvas')
+  sprite.width=sprite.height=48
+  const brush=sprite.getContext('2d')
+  const halo=brush.createRadialGradient(24,24,0,24,24,24)
+  halo.addColorStop(0,'white')
+  halo.addColorStop(.14,color)
+  halo.addColorStop(.32,color+'55')
+  halo.addColorStop(1,color+'00')
+  brush.fillStyle=halo
+  brush.fillRect(0,0,48,48)
+  return sprite
+})
+function shine(left,top,radius,color,opacity){
+  ctx.globalAlpha=Math.min(1,Math.max(0,opacity))
+  ctx.drawImage(lights[color],left-radius,top-radius,2*radius,2*radius)
+}
+const points=Array.from({length:5200},(_,index)=>{
+  const ribbon=index<1550, floor=index>=4200
+  const level=floor?1:Math.sqrt(random())
+  const angle=ribbon?level*tau*4.6+random()*.18:random()*tau
+  const radius=floor?.39*Math.sqrt(random()):level*(ribbon?.319+random()*.019:.305*Math.sqrt(random()))
+  return {level,angle,radius,floor,color:ribbon?1:random()<.65?0:random()<.7?2:3,
+    weight:random()**5*8+2,phase:random()*tau}
+})
+const snow=Array.from({length:480},()=>[random(),random(),random()])
+function burst(left,top){
+  bursts.push({left,top,start:performance.now(),color:Math.floor(random()*4)})
+  if(bursts.length>8) bursts.shift()
+}
+canvas.onpointerdown=event=>burst(event.clientX,event.clientY)
+const notes=[
+  'Today we signed our names side by side.<br>And just like that, forever begins.',
+  'There’s only one thing<br>on my Christmas list.',
+  'To hold your hand every Christmas<br>and every ordinary day in between.',
+  'Forever yours,<br>Your husband'
+]
+function restart(){
+  started=performance.now()
+  stage=-1
+  bursts=[]
+  document.querySelector('h1').textContent='Dear Cathy,'
+}
+function frame(now){
+  const seconds=(now-started)/1000
+  const next=[5,9,15].filter(at=>seconds>=at).length
+  if(next!==stage){
+    stage=next
+    document.querySelector('section').innerHTML='<p>'+notes[stage]+'</p>'
+    if(stage===3){
+      document.querySelector('h1').textContent='Merry Christmas, Cathy!'
+      burst(width*.17,height*.31)
+      burst(width*.83,height*.4)
+    }
+  }
+  ctx.clearRect(0,0,width,height)
+  for(const [across,down,speed] of snow){
+    shine(across*width+8*Math.sin(seconds+down*20),(down*height+seconds*speed*19)%height,1+speed*3,2,.25+speed*.47)
+  }
+  const center=width/2, tip=height*.437-size*.5
+  for(const point of points){
+    const reveal=Math.min(1,seconds*.48+point.level*1.6-1.55)
+    if(reveal<=0) continue
+    const angle=point.angle+seconds*.32+(1-reveal)*2
+    const distance=point.radius*size*(2-reveal)
+    const depth=Math.sin(angle)
+    shine(center+distance*Math.cos(angle),tip+point.level*size+distance*depth*.14,
+      point.weight*size/380,point.color,reveal*(point.floor?.32:.55+depth*.21+.22*Math.sin(seconds*2+point.phase)))
+  }
+  ctx.globalAlpha=Math.min(1,Math.max(0,seconds-2.6))
+  ctx.fillStyle='#fff1bc'
+  ctx.font=size*.104+'px serif'
+  ctx.textAlign='center'
+  ctx.shadowColor='#ffb156'
+  ctx.shadowBlur=20
+  ctx.fillText('★',center,tip+size*.025)
+  ctx.shadowBlur=0
+  bursts=bursts.filter(item=>now-item.start<1900)
+  for(const item of bursts){
+    const age=(now-item.start)/1900
+    for(let spark=0;spark<180;spark++){
+      const distance=size*(1-Math.exp(-4*age))*(.08+.17*(spark%13)/13)
+      shine(item.left+distance*Math.cos(spark*2.4),item.top+distance*Math.sin(spark*2.4)+age*age*size*.21,5,item.color,1-age)
+    }
+  }
+  requestAnimationFrame(frame)
+}
+restart()
+requestAnimationFrame(frame)
+</script>
+</html>
