@@ -1,132 +1,327 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
+<meta property="og:title" content="Our Christmas Eve">
+<meta property="og:description" content="Dear Cathy — there's only one thing on my Christmas list.">
+<meta name="theme-color" content="#0b0614">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 2 L58 42 L98 50 L58 58 L50 98 L42 58 L2 50 L42 42 Z' fill='%23ffe9b0'/%3E%3C/svg%3E">
 <title>Our Christmas Eve</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap');
-body{margin:0;background:radial-gradient(ellipse at 50% 48%,#421935,#140a1c 45%,#04030a 90%);color:#ffebcf;text-align:center;font-family:Georgia,serif;height:100dvh;overflow:hidden}
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital@0;1&display=swap');
+*{box-sizing:border-box}
+body{margin:0;height:100dvh;overflow:hidden;text-align:center;color:#f7ead2;
+  font-family:'Cormorant Garamond',Georgia,serif;
+  background:
+    radial-gradient(ellipse 90% 55% at 50% 108%,#3d1c33 0%,transparent 60%),
+    radial-gradient(ellipse at 50% 42%,#2b1430 0%,#150a20 48%,#05030c 92%)}
+body::after{content:'';position:fixed;inset:0;pointer-events:none;opacity:.5;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E")}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:3;
+  background:radial-gradient(ellipse at 50% 46%,transparent 52%,rgba(2,1,6,.55) 100%)}
 canvas,header,section,footer{position:fixed;left:0;width:100%}
-canvas{inset:0;touch-action:none}
-header,section{pointer-events:none;text-shadow:0 0 20px #ff956a88}
-header{top:5%;font:clamp(10px,1.5vh,15px) Georgia;letter-spacing:.32em}
-h1{margin:1.5vh 0 0;font:normal min(10vw,7vh) 'Great Vibes','Snell Roundhand',cursive}
-section{top:73%;font:italic min(4.6vw,2.65vh)/1.55 Georgia,serif}
-p{margin:0;animation:appear 1s both}
-@keyframes appear{from{opacity:0;transform:translateY(7px)}}
-footer{bottom:2%;display:flex;justify-content:center;align-items:center;gap:20px}
-button,a{background:none;border:0;color:#d8afaa;font:11px Georgia;letter-spacing:.09em;text-decoration:none;cursor:pointer;padding:10px}
-@media(max-height:500px){footer{bottom:0}section{top:71%}}
+canvas{inset:0;touch-action:none;cursor:pointer}
+header,section{pointer-events:none;z-index:2}
+header{top:5.5%;font-size:clamp(10px,1.5vh,14px);letter-spacing:.42em;text-indent:.42em;color:#d9bfa4;
+  text-shadow:0 0 18px rgba(255,180,110,.35)}
+h1{margin:1.6vh 0 0;font-weight:normal;font-size:min(11vw,7.4vh);line-height:1.15;
+  font-family:'Great Vibes','Snell Roundhand',cursive;color:#fff3da;
+  text-shadow:0 0 26px rgba(255,190,120,.45),0 2px 30px rgba(255,150,90,.25);
+  transition:opacity .9s ease,filter .9s ease,transform .9s ease}
+h1.swap{opacity:0;filter:blur(10px);transform:translateY(6px)}
+section{top:74%;font-style:italic;font-size:min(5vw,2.9vh);line-height:1.6;color:#f3e3c8;
+  text-shadow:0 0 22px rgba(255,170,100,.35)}
+p{margin:0;animation:appear 1.6s cubic-bezier(.22,.61,.21,1) both}
+@keyframes appear{from{opacity:0;filter:blur(9px);transform:translateY(10px)}}
+footer{bottom:2.2%;z-index:4;display:flex;justify-content:center;align-items:center;gap:8px}
+button,a{background:none;border:0;color:#c9a58f;font:11px Georgia,serif;letter-spacing:.14em;
+  text-decoration:none;cursor:pointer;padding:10px 12px;transition:color .3s}
+button:hover,a:hover{color:#ffe9c4}
+#music.on{color:#ffd98f;text-shadow:0 0 12px rgba(255,200,110,.8)}
+.hint{position:fixed;bottom:8.5%;left:0;width:100%;z-index:2;pointer-events:none;
+  font:italic 12px Georgia,serif;letter-spacing:.18em;color:#a98a76;opacity:0;transition:opacity 1.4s ease}
+.hint.show{opacity:.75}
+@media(max-height:500px){footer{bottom:0}section{top:72%}.hint{display:none}}
+@media(prefers-reduced-motion:reduce){p{animation:none}h1{transition:none}}
 </style>
-<canvas aria-label="A spinning Christmas tree of golden lights. Tap to launch fireworks."></canvas>
+<canvas aria-label="A spinning Christmas tree of golden lights. Tap to launch fireworks, drag to spin."></canvas>
 <header>CHRISTMAS EVE · 2026<h1>Dear Cathy,</h1></header>
 <section aria-live="polite"></section>
-<footer><button onclick="restart()">↻ Replay</button><a href="https://github.com/zwxll/galaxy-christmas-tree" target="_blank" rel="noreferrer">Inspired by zwxll · Vvxxx1223</a></footer>
+<div class="hint">tap the sky · drag the tree</div>
+<footer>
+  <button id="music" aria-pressed="false">♪ Music</button>
+  <button onclick="restart()">↻ Replay</button>
+  <a href="https://github.com/zwxll/galaxy-christmas-tree" target="_blank" rel="noreferrer">Inspired by zwxll · Vvxxx1223</a>
+</footer>
 <script>
-const canvas=document.querySelector('canvas'), ctx=canvas.getContext('2d')
-const random=Math.random, tau=2*Math.PI
-let width,height,size,started,stage,bursts=[]
+const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d')
+const random=Math.random,tau=Math.PI*2
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
+let width,height,size,started,stage,bursts=[],rockets=[]
+let spin=0,spinVel=reduced?0:.30,dragging=false,lastX=0,tiltX=0,tiltY=0,targetTiltX=0,targetTiltY=0
 function resize(){
-  width=innerWidth
-  height=innerHeight
-  size=Math.min(width*1.1,height*.45)
-  const scale=Math.min(devicePixelRatio,2)
-  canvas.width=width*scale
-  canvas.height=height*scale
-  ctx.scale(scale,scale)
-  ctx.globalCompositeOperation='lighter'
+  width=innerWidth;height=innerHeight
+  size=Math.min(width*1.08,height*.46)
+  const scale=Math.min(devicePixelRatio||1,2)
+  canvas.width=width*scale;canvas.height=height*scale
+  ctx.setTransform(scale,0,0,scale,0,0)
 }
-resize()
-addEventListener('resize',resize)
-const lights=['#ff829e','#ffda87','#ffeade','#be93ff'].map(color=>{
-  const sprite=document.createElement('canvas')
-  sprite.width=sprite.height=48
+resize();addEventListener('resize',resize)
+/* restrained palette: gold leads, rose and violet only whisper */
+const palette=['#ffd98f','#fff3da','#e8a7a0','#b79ad9']
+const lights=palette.map(color=>{
+  const sprite=document.createElement('canvas');sprite.width=sprite.height=64
   const brush=sprite.getContext('2d')
-  const halo=brush.createRadialGradient(24,24,0,24,24,24)
-  halo.addColorStop(0,'white')
-  halo.addColorStop(.14,color)
-  halo.addColorStop(.32,color+'55')
+  const halo=brush.createRadialGradient(32,32,0,32,32,32)
+  halo.addColorStop(0,'rgba(255,255,255,1)')
+  halo.addColorStop(.10,color)
+  halo.addColorStop(.30,color+'44')
   halo.addColorStop(1,color+'00')
-  brush.fillStyle=halo
-  brush.fillRect(0,0,48,48)
+  brush.fillStyle=halo;brush.fillRect(0,0,64,64)
   return sprite
 })
-function shine(left,top,radius,color,opacity){
-  ctx.globalAlpha=Math.min(1,Math.max(0,opacity))
-  ctx.drawImage(lights[color],left-radius,top-radius,2*radius,2*radius)
+function shine(x,y,radius,color,opacity){
+  if(opacity<=0)return
+  ctx.globalAlpha=Math.min(1,opacity)
+  ctx.drawImage(lights[color],x-radius,y-radius,radius*2,radius*2)
 }
-const points=Array.from({length:5200},(_,index)=>{
-  const ribbon=index<1550, floor=index>=4200
+/* tiered silhouette: radius modulated in soft bands like real boughs */
+const tier=level=>1-.10*Math.pow(.5+.5*Math.cos(level*tau*5.2),1.6)
+const points=Array.from({length:5600},(_,index)=>{
+  const ribbon=index<1700,floor=index>=4500
   const level=floor?1:Math.sqrt(random())
-  const angle=ribbon?level*tau*4.6+random()*.18:random()*tau
-  const radius=floor?.39*Math.sqrt(random()):level*(ribbon?.319+random()*.019:.305*Math.sqrt(random()))
-  return {level,angle,radius,floor,color:ribbon?1:random()<.65?0:random()<.7?2:3,
-    weight:random()**5*8+2,phase:random()*tau}
+  const angle=ribbon?level*tau*4.6+random()*.16:random()*tau
+  const base=ribbon?.315+random()*.016:.30*Math.sqrt(random())
+  const radius=floor?.40*Math.sqrt(random()):level*base*tier(level)
+  const roll=random()
+  return{level,angle,radius,floor,
+    color:ribbon?0:roll<.72?0:roll<.86?1:roll<.95?2:3,
+    weight:Math.pow(random(),5)*8+1.8,phase:random()*tau,
+    glint:random()<.012}
 })
-const snow=Array.from({length:480},()=>[random(),random(),random()])
-function burst(left,top){
-  bursts.push({left,top,start:performance.now(),color:Math.floor(random()*4)})
-  if(bursts.length>8) bursts.shift()
+/* three snow layers for depth */
+const snow=Array.from({length:520},()=>{
+  const layer=random()<.55?0:random()<.7?1:2
+  return{x:random(),y:random(),layer,phase:random()*tau}
+})
+function burst(x,y,big){
+  const color=Math.floor(random()*4),sparks=[]
+  const count=big?260:170
+  for(let i=0;i<count;i++){
+    const a=random()*tau,speed=(.25+Math.pow(random(),.6)*.75)*(big?1.35:1)
+    sparks.push({x,y,vx:Math.cos(a)*speed,vy:Math.sin(a)*speed-.12,
+      life:.75+random()*.6,phase:random()*tau})
+  }
+  bursts.push({sparks,color,start:performance.now()})
+  if(bursts.length>7)bursts.shift()
 }
-canvas.onpointerdown=event=>burst(event.clientX,event.clientY)
+function launch(x,y){
+  rockets.push({x,y0:height*.92,y,start:performance.now(),targetY:y})
+}
+canvas.addEventListener('pointerdown',e=>{
+  dragging=true;lastX=e.clientX;canvas.setPointerCapture(e.pointerId)
+  canvas.dataset.moved=''
+})
+canvas.addEventListener('pointermove',e=>{
+  targetTiltX=(e.clientX/width-.5)*.05
+  targetTiltY=(e.clientY/height-.5)*.03
+  if(!dragging)return
+  const dx=e.clientX-lastX;lastX=e.clientX
+  if(Math.abs(dx)>2)canvas.dataset.moved='1'
+  spinVel=dx*.004;spin+=spinVel
+})
+canvas.addEventListener('pointerup',e=>{
+  dragging=false
+  if(!canvas.dataset.moved)launch(e.clientX,e.clientY)
+})
 const notes=[
   'Today we signed our names side by side.<br>And just like that, forever begins.',
   'There’s only one thing<br>on my Christmas list.',
   'To hold your hand every Christmas<br>and every ordinary day in between.',
   'Forever yours,<br>Your husband'
 ]
-function restart(){
-  started=performance.now()
-  stage=-1
-  bursts=[]
-  document.querySelector('h1').textContent='Dear Cathy,'
+const title=document.querySelector('h1'),section=document.querySelector('section'),hint=document.querySelector('.hint')
+function setTitle(text){
+  title.classList.add('swap')
+  setTimeout(()=>{title.textContent=text;title.classList.remove('swap')},reduced?0:900)
 }
+function restart(){
+  started=performance.now();stage=-1;bursts=[];rockets=[];spin=0
+  spinVel=reduced?0:.30
+  title.textContent='Dear Cathy,';title.classList.remove('swap')
+  hint.classList.remove('show')
+}
+function star(x,y,r,glow,seconds){
+  ctx.save();ctx.translate(x,y)
+  const pulse=1+.06*Math.sin(seconds*2.2)
+  const halo=ctx.createRadialGradient(0,0,0,0,0,r*4.4*pulse)
+  halo.addColorStop(0,`rgba(255,236,180,${.55*glow})`)
+  halo.addColorStop(.4,`rgba(255,200,110,${.16*glow})`)
+  halo.addColorStop(1,'rgba(255,200,110,0)')
+  ctx.fillStyle=halo
+  ctx.beginPath();ctx.arc(0,0,r*4.4*pulse,0,tau);ctx.fill()
+  ctx.rotate(Math.sin(seconds*.5)*.05)
+  ctx.globalAlpha=glow
+  const grad=ctx.createLinearGradient(0,-r*1.7,0,r*1.7)
+  grad.addColorStop(0,'#fffbe9');grad.addColorStop(.55,'#ffe3a1');grad.addColorStop(1,'#f2b95e')
+  ctx.fillStyle=grad
+  ctx.shadowColor='rgba(255,190,100,.9)';ctx.shadowBlur=26*glow
+  ctx.beginPath()
+  const R=r*1.7,r2=r*.30
+  for(let i=0;i<8;i++){
+    const rad=i%2?r2:R,a=i*Math.PI/4-Math.PI/2
+    const px=Math.cos(a)*rad,py=Math.sin(a)*rad
+    i?ctx.lineTo(px,py):ctx.moveTo(px,py)
+  }
+  ctx.closePath();ctx.fill()
+  ctx.restore()
+}
+let lastFrame=performance.now(),hiddenAt=0
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden)hiddenAt=performance.now()
+  else if(hiddenAt){started+=performance.now()-hiddenAt;lastFrame=performance.now()}
+})
 function frame(now){
+  requestAnimationFrame(frame)
+  if(document.hidden)return
+  const dt=Math.min(.05,(now-lastFrame)/1000);lastFrame=now
   const seconds=(now-started)/1000
   const next=[5,9,15].filter(at=>seconds>=at).length
   if(next!==stage){
     stage=next
-    document.querySelector('section').innerHTML='<p>'+notes[stage]+'</p>'
+    section.innerHTML='<p>'+notes[stage]+'</p>'
+    if(stage===1)hint.classList.add('show')
     if(stage===3){
-      document.querySelector('h1').textContent='Merry Christmas, Cathy!'
-      burst(width*.17,height*.31)
-      burst(width*.83,height*.4)
+      setTitle('Merry Christmas, Cathy!')
+      launch(width*.17,height*.30);setTimeout(()=>launch(width*.83,height*.38),420)
+      setTimeout(()=>launch(width*.5,height*.22),950)
     }
   }
-  ctx.clearRect(0,0,width,height)
-  for(const [across,down,speed] of snow){
-    shine(across*width+8*Math.sin(seconds+down*20),(down*height+seconds*speed*19)%height,1+speed*3,2,.25+speed*.47)
+  /* trail fade for fireworks, then additive light */
+  ctx.globalCompositeOperation='destination-out'
+  ctx.globalAlpha=reduced?1:.34
+  ctx.fillStyle='#000';ctx.fillRect(0,0,width,height)
+  ctx.globalCompositeOperation='lighter'
+  /* snow with wind gusts */
+  const gust=Math.sin(seconds*.35)*14+Math.sin(seconds*.13)*9
+  for(const flake of snow){
+    const speed=[9,17,30][flake.layer],r=[1.1,2.1,3.6][flake.layer]
+    const y=(flake.y*height+seconds*speed)%(height+12)-6
+    const x=(flake.x*width+Math.sin(seconds*.7+flake.phase)*10+gust*flake.layer+width)%width
+    shine(x,y,r,1,[.20,.34,.5][flake.layer])
   }
-  const center=width/2, tip=height*.437-size*.5
+  /* slow dolly-in + pointer parallax */
+  const dolly=reduced?1:1+.07*(1-Math.exp(-seconds/9))
+  tiltX+=(targetTiltX-tiltX)*.04;tiltY+=(targetTiltY-tiltY)*.04
+  if(!dragging){spin+=spinVel*dt;spinVel+=( (reduced?0:.30)-spinVel)*.008}
+  const s=size*dolly
+  const center=width/2+tiltX*s,tip=height*.437-s*.5+tiltY*s
+  const ignite=Math.min(1,Math.max(0,(seconds-2.4)/1.1)) /* star lights last */
+  const cascade=ignite /* light runs down the ribbon after ignition */
   for(const point of points){
     const reveal=Math.min(1,seconds*.48+point.level*1.6-1.55)
-    if(reveal<=0) continue
-    const angle=point.angle+seconds*.32+(1-reveal)*2
-    const distance=point.radius*size*(2-reveal)
+    if(reveal<=0)continue
+    const eased=1-Math.pow(1-reveal,3)
+    const angle=point.angle+spin+(1-eased)*2.1
+    const distance=point.radius*s*(2-eased)
     const depth=Math.sin(angle)
-    shine(center+distance*Math.cos(angle),tip+point.level*size+distance*depth*.14,
-      point.weight*size/380,point.color,reveal*(point.floor?.32:.55+depth*.21+.22*Math.sin(seconds*2+point.phase)))
+    const wave=point.floor?0:Math.max(0,1-Math.abs(point.level-cascade*1.15)*6)*.5*ignite
+    let alpha=eased*(point.floor?.26:.42+depth*.20+.20*Math.sin(seconds*2+point.phase)+wave)
+    let r=point.weight*s/400*(point.floor?.8:1)
+    if(point.glint){
+      const flare=Math.pow(Math.max(0,Math.sin(seconds*1.4+point.phase*7)),24)
+      alpha+=flare*.8;r*=1+flare*1.6
+    }
+    shine(center+distance*Math.cos(angle),
+          tip+point.level*s+distance*depth*.135,r,point.color,alpha)
   }
-  ctx.globalAlpha=Math.min(1,Math.max(0,seconds-2.6))
-  ctx.fillStyle='#fff1bc'
-  ctx.font=size*.104+'px serif'
-  ctx.textAlign='center'
-  ctx.shadowColor='#ffb156'
-  ctx.shadowBlur=20
-  ctx.fillText('★',center,tip+size*.025)
-  ctx.shadowBlur=0
-  bursts=bursts.filter(item=>now-item.start<1900)
+  /* trunk glow + ground reflection */
+  shine(center,tip+s*1.005,s*.055,0,.20*ignite)
+  ctx.save();ctx.translate(center,tip+s*1.03);ctx.scale(1,.16)
+  const refl=ctx.createRadialGradient(0,0,0,0,0,s*.42)
+  refl.addColorStop(0,`rgba(255,205,130,${.20*ignite})`)
+  refl.addColorStop(1,'rgba(255,205,130,0)')
+  ctx.fillStyle=refl;ctx.beginPath();ctx.arc(0,0,s*.42,0,tau);ctx.fill();ctx.restore()
+  star(center,tip+s*.012,s*.052,ignite,seconds)
+  /* rockets rise, then burst */
+  rockets=rockets.filter(rocket=>{
+    const age=(now-rocket.start)/620
+    if(age>=1){burst(rocket.x,rocket.targetY,false);return false}
+    const y=rocket.y0+(rocket.targetY-rocket.y0)*(1-Math.pow(1-age,2.4))
+    shine(rocket.x,y,4.5,0,.95)
+    shine(rocket.x,y+9,3,0,.45)
+    return true
+  })
+  bursts=bursts.filter(item=>now-item.start<2100)
   for(const item of bursts){
-    const age=(now-item.start)/1900
-    for(let spark=0;spark<180;spark++){
-      const distance=size*(1-Math.exp(-4*age))*(.08+.17*(spark%13)/13)
-      shine(item.left+distance*Math.cos(spark*2.4),item.top+distance*Math.sin(spark*2.4)+age*age*size*.21,5,item.color,1-age)
+    const age=(now-item.start)/1000
+    for(const spark of item.sparks){
+      const drag=Math.exp(-1.15*age)
+      const x=spark.x+spark.vx*s*.34*drag*age*2.2
+      const y=spark.y+spark.vy*s*.34*drag*age*2.2+age*age*s*.16
+      const fade=Math.max(0,1-age/spark.life)
+      const flicker=.72+.28*Math.sin(seconds*26+spark.phase)
+      shine(x,y,4.6,item.color,fade*flicker)
     }
   }
-  requestAnimationFrame(frame)
+  ctx.globalAlpha=1
 }
 restart()
 requestAnimationFrame(frame)
+/* music-box synth: Silent Night (public domain), gentle and optional */
+const musicButton=document.getElementById('music')
+let audioCtx=null,musicTimer=null,musicOn=false
+const melody=[ /* [note, beats] G major, music-box register */
+  ['G5',.75],['A5',.25],['G5',.5],['E5',1.5],['G5',.75],['A5',.25],['G5',.5],['E5',1.5],
+  ['D6',1],['D6',.5],['B5',1.5],['C6',1],['C6',.5],['G5',1.5],
+  ['A5',1],['A5',.5],['C6',.75],['B5',.25],['A5',.5],['G5',.75],['A5',.25],['G5',.5],['E5',1.5],
+  ['A5',1],['A5',.5],['C6',.75],['B5',.25],['A5',.5],['G5',.75],['A5',.25],['G5',.5],['E5',1.5],
+  ['D6',1],['D6',.5],['F6',.75],['D6',.25],['B5',.5],['C6',1.5],['E6',1.5],
+  ['C6',.75],['G5',.25],['E5',.5],['G5',.75],['F#5',.25],['D5',.5],['C5',2.5]
+]
+const freq=name=>{
+  const map={C:0,'C#':1,D:2,'D#':3,E:4,F:5,'F#':6,G:7,'G#':8,A:9,'A#':10,B:11}
+  const m=name.match(/^([A-G]#?)(\d)$/)
+  return 440*Math.pow(2,(map[m[1]]+(+m[2]-4)*12-9)/12)
+}
+function playNote(name,when,gainNode){
+  const osc=audioCtx.createOscillator(),gain=audioCtx.createGain()
+  osc.type='sine';osc.frequency.value=freq(name)
+  const harm=audioCtx.createOscillator(),harmGain=audioCtx.createGain()
+  harm.type='sine';harm.frequency.value=freq(name)*3
+  gain.gain.setValueAtTime(0,when)
+  gain.gain.linearRampToValueAtTime(.16,when+.012)
+  gain.gain.exponentialRampToValueAtTime(.0001,when+2.6)
+  harmGain.gain.setValueAtTime(.035,when)
+  harmGain.gain.exponentialRampToValueAtTime(.0001,when+.7)
+  osc.connect(gain).connect(gainNode)
+  harm.connect(harmGain).connect(gainNode)
+  osc.start(when);harm.start(when);osc.stop(when+2.8);harm.stop(when+.8)
+}
+function scheduleMusic(){
+  if(!musicOn)return
+  const beat=.62;let when=audioCtx.currentTime+.15
+  const master=audioCtx.createGain();master.gain.value=.9
+  const delay=audioCtx.createDelay(1);delay.delayTime.value=.34
+  const feedback=audioCtx.createGain();feedback.gain.value=.28
+  const wet=audioCtx.createGain();wet.gain.value=.22
+  master.connect(audioCtx.destination)
+  master.connect(delay);delay.connect(feedback).connect(delay);delay.connect(wet).connect(audioCtx.destination)
+  for(const [name,beats] of melody){playNote(name,when,master);when+=beats*beat}
+  musicTimer=setTimeout(scheduleMusic,(when-audioCtx.currentTime+2.5)*1000)
+}
+musicButton.addEventListener('click',()=>{
+  musicOn=!musicOn
+  musicButton.classList.toggle('on',musicOn)
+  musicButton.setAttribute('aria-pressed',musicOn)
+  if(musicOn){
+    audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)()
+    audioCtx.resume();scheduleMusic()
+  }else{
+    clearTimeout(musicTimer)
+    if(audioCtx)audioCtx.suspend()
+  }
+})
 </script>
 </html>
